@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "qnx8-lint",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "QNX8-IPC-001",
+              "shortDescription": {
+                "text": "Priority Inheritance Disabled via _NTO_CHF_FIXED_PRIORITY"
+              },
+              "help": {
+                "text": "Remove _NTO_CHF_FIXED_PRIORITY from ChannelCreate() so QNX 8.0 microkernel priority inheritance boosts the server thread to the highest-priority waiting MsgSend() client."
+              }
+            },
+            {
+              "id": "QNX8-IPC-002",
+              "shortDescription": {
+                "text": "ChannelCreate() Missing _NTO_CHF_UNBLOCK"
+              },
+              "help": {
+                "text": "Add _NTO_CHF_UNBLOCK so high-priority clients blocked in REPLY state can unblock deterministically on signal/timeout."
+              }
+            },
+            {
+              "id": "QNX8-IPC-003",
+              "shortDescription": {
+                "text": "Static MsgSend() IPC Deadlock Cycle Detected (Tarjan SCC)"
+              },
+              "help": {
+                "text": "Break mutual synchronous MsgSend() cycle between servers using MsgSendPulse() or a strict DAG send hierarchy."
+              }
+            },
+            {
+              "id": "QNX8-SCH-001",
+              "shortDescription": {
+                "text": "Deprecated QNX 7.x Adaptive Partitioning (APS) API in QNX 8.0 Target"
+              },
+              "help": {
+                "text": "APS (SCHED_APS_CREATE_PARTITION) is not supported in QNX SDP 8.0's constant-time scheduler. Migrate to SCHED_SPORADIC (sched_ss_low_priority, sched_ss_init_budget) or per-thread runtime clocks."
+              }
+            },
+            {
+              "id": "QNX8-IFS-001",
+              "shortDescription": {
+                "text": "QNX .build IFS Image Missing Security Policy or Non-Root Sandbox"
+              },
+              "help": {
+                "text": "Add secpol / [uid=100 gid=100] least-privilege attributes for user-space resource managers in the QNX 8.0 .build file."
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "QNX8-IPC-001",
+          "level": "error",
+          "message": {
+            "text": "Priority Inheritance Disabled via _NTO_CHF_FIXED_PRIORITY \u2014 int chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "artifacts/file_generation/ttl=63d/output/qnx8_lint/examples/buggy/actuator_resmgr.c"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX8-IPC-002",
+          "level": "warning",
+          "message": {
+            "text": "ChannelCreate() Missing _NTO_CHF_UNBLOCK \u2014 int chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "artifacts/file_generation/ttl=63d/output/qnx8_lint/examples/buggy/actuator_resmgr.c"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX8-SCH-001",
+          "level": "error",
+          "message": {
+            "text": "Deprecated QNX 7.x Adaptive Partitioning (APS) API in QNX 8.0 Target \u2014 sched_aps_create_parms aps;"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "artifacts/file_generation/ttl=63d/output/qnx8_lint/examples/buggy/actuator_resmgr.c"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX8-SCH-001",
+          "level": "error",
+          "message": {
+            "text": "Deprecated QNX 7.x Adaptive Partitioning (APS) API in QNX 8.0 Target \u2014 SchedCtl(SCHED_APS_CREATE_PARTITION, &aps, sizeof(aps));"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "artifacts/file_generation/ttl=63d/output/qnx8_lint/examples/buggy/actuator_resmgr.c"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX8-IFS-001",
+          "level": "warning",
+          "message": {
+            "text": "QNX .build IFS Image Missing Security Policy or Non-Root Sandbox \u2014 No secpol or [uid=...] non-root privilege attribute found in IFS .build file."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "artifacts/file_generation/ttl=63d/output/qnx8_lint/examples/buggy/target.build"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX8-IPC-003",
+          "level": "error",
+          "message": {
+            "text": "Static MsgSend() IPC Deadlock Cycle Detected (Tarjan SCC) \u2014 Circular synchronous MsgSend() cycle: actuator_srv -> sensor_srv -> actuator_srv"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "artifacts/file_generation/ttl=63d/output/qnx8_lint/examples/buggy"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

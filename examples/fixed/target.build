@@ -1,0 +1,8 @@
+[virtual=x86_64,bios] .bootstrap = {
+    startup-x86
+    PATH=/proc/boot:/bin procnto-smp-instr
+}
+[+script] .script = {
+    secpol -f /etc/system/config/secpol.bin
+    [uid=100 gid=100] actuator_resmgr &
+}
